@@ -20,7 +20,7 @@ RUN apt-get -y update && apt-get -y upgrade && \
   openjdk-8-jre-headless jsvc && \
   apt-get -y clean && apt-get -y autoremove
 
-# Install and configure Omada-Controller software 
+# Install and configure Omada-Controller software
 RUN  groupadd -g 550 omada && useradd -u 550 -g omada -d /opt/tplink/EAPController/data -s /usr/sbin/nologin -M omada && \
  curl -LO https://static.tp-link.com/upload/software/2024/202407/20240710/Omada_SDN_Controller_v5.14.26.1_linux_x64.deb && \
  apt-get install -y ./Omada_SDN_Controller_v* && \

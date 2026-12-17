@@ -25,7 +25,21 @@ env:
   DOCKERHUB_REGISTRY: docker.io/tihal
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        name: Checkout repository
+
+      # Runs every check in containers; fails fast before the expensive build.
+      - name: Lint and check files
+        run: command -v podman >/dev/null 2>&1 || sudo apt-get install -yqq podman; ./lint.sh
+
   build-and-push-image:
+    needs: lint
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -127,13 +141,13 @@ jobs:
           # TAG: ${{ github.ref_name }}
         run: |
           set -euo pipefail  # Exit on error, treat unset variables as errors, and fail if any command in a pipeline fails
-          
+
           # Prepare variables for release notes with image references and digests
           GHCR_IMAGE="${GITHUB_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}"
           DOCKERHUB_IMAGE="${DOCKERHUB_REGISTRY}/${IMAGE_NAME}:${IMAGE_TAG}"
           GHCR_DIGEST_IMAGE="${GITHUB_REGISTRY}/${IMAGE_NAME}@${GHCR_DIGEST}"
           DOCKERHUB_DIGEST_IMAGE="${DOCKERHUB_REGISTRY}/${IMAGE_NAME}@${DOCKERHUB_DIGEST}"
-          
+
           # Render release notes with image references and digests
           {
             echo "Published container images for version \`${IMAGE_TAG}\`"

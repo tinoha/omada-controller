@@ -8,7 +8,7 @@ ARG OMADA_DOWNLOAD_URL="https://static.tp-link.com/upload/software/2026/202604/2
 # TP-Link does not publish official checksums, so this value is maintained manually.
 # Set to empty to skip verification.
 # ARG OMADA_SHA512=""
-ARG OMADA_SHA512="5b6b6aea3b795fa24f3b0f93eb49155a231b6d2a1245ef76771c940df211145c531d03eb6d1b60017283d1be49307432d056431e09542aa93aea219840799b85"  
+ARG OMADA_SHA512="5b6b6aea3b795fa24f3b0f93eb49155a231b6d2a1245ef76771c940df211145c531d03eb6d1b60017283d1be49307432d056431e09542aa93aea219840799b85"
 ARG OMADA_USER="omada"
 ARG OMADA_UID="550"
 ARG OMADA_GID="550"

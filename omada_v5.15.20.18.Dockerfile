@@ -8,7 +8,7 @@ ARG OMADA_DOWNLOAD_URL="https://static.tp-link.com/upload/software/2025/202503/2
 FROM ${OS_BASE} AS build-stage
   # Re-declare global args
   ARG TZ
-  
+
   ENV TZ=${TZ} DEBIAN_FRONTEND="noninteractive"
 
   RUN apt-get -yq update && apt-get -yq dist-upgrade && \
@@ -20,7 +20,7 @@ FROM ${OS_BASE} AS build-stage
       tar xvzf commons-daemon-1.4.1-src.tar.gz && \
       cd commons-daemon-1.4.1-src/src/native/unix/ && \
       sh support/buildconf.sh && \
-      ./configure --with-java=/usr/lib/jvm/java-21-openjdk-amd64 && \ 
+      ./configure --with-java=/usr/lib/jvm/java-21-openjdk-amd64 && \
       make && \
       cp jsvc /usr/bin/
 
@@ -44,7 +44,7 @@ COPY entrypoint.sh omada_sudoers $WORKDIR
 COPY --from=build-stage --chmod=555 /usr/bin/jsvc /usr/bin/
 
 # Add repositories, update system and install prerequisites
-RUN apt-get -yq update && apt-get -yq dist-upgrade && \  
+RUN apt-get -yq update && apt-get -yq dist-upgrade && \
   apt-get -yq install apt-utils curl gnupg sudo openjdk-21-jdk-headless && \
   curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor && \
   echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list && \

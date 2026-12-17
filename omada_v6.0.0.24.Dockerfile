@@ -8,7 +8,7 @@ ARG OMADA_USER="omada"
 ARG OMADA_UID="550"
 ARG OMADA_GID="550"
 ARG JAVA_HOME="/usr/lib/jvm/java-25-openjdk-amd64"
-ARG JAVA_PKG="openjdk-25-jdk-headless" 
+ARG JAVA_PKG="openjdk-25-jdk-headless"
 
 # Stage 1: Build the jsvc binary
 FROM ${OS_BASE} AS build-stage
@@ -16,7 +16,7 @@ FROM ${OS_BASE} AS build-stage
   ARG TZ
   ARG JAVA_HOME
   ARG JAVA_PKG
-  ENV TZ=${TZ} DEBIAN_FRONTEND="noninteractive" 
+  ENV TZ=${TZ} DEBIAN_FRONTEND="noninteractive"
 
   RUN apt-get -yq update && \
       apt-get -yq install apt-utils curl ${JAVA_PKG} libcap-dev autoconf make gcc
@@ -28,7 +28,7 @@ FROM ${OS_BASE} AS build-stage
       cd commons-daemon-1.4.1-src/src/native/unix/ && \
       export CFLAGS="-m64" LDFLAGS="-m64" && \
       sh support/buildconf.sh && \
-      ./configure --with-java=${JAVA_HOME} && \ 
+      ./configure --with-java=${JAVA_HOME} && \
       make && \
       mv jsvc /usr/bin/
 
@@ -59,7 +59,7 @@ COPY entrypoint.sh omada_sudoers $WORKDIR
 COPY --from=build-stage --chmod=555 /usr/bin/jsvc /usr/bin/
 
 # Add repositories, update system and install prerequisites
-RUN apt-get -yq update && \  
+RUN apt-get -yq update && \
   apt-get -yq --no-install-recommends install apt-utils curl gnupg sudo ${JAVA_PKG} libcap2 && \
   curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor && \
   echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list && \
@@ -76,7 +76,7 @@ RUN apt-get -yq update && \
   apt-get -yq clean && apt-get -yq autoremove && rm -rf /var/lib/apt/lists/*
 
 # Install and configure Omada-Controller software
-ENV JAVA_HOME=${JAVA_HOME} 
+ENV JAVA_HOME=${JAVA_HOME}
 RUN groupadd -g ${OMADA_GID} ${OMADA_USER} && useradd -u ${OMADA_UID} -g ${OMADA_GID} -d /opt/tplink/EAPController/data -s /usr/sbin/nologin -M ${OMADA_USER} && \
   chmod 0440 omada_sudoers && mv omada_sudoers /etc/sudoers.d && \
   curl -fsSLO ${OMADA_DOWNLOAD_URL} && \

@@ -76,9 +76,9 @@ ENV OMADA_USER=${OMADA_USER}
 SHELL ["/bin/bash", "-eo", "pipefail", "-c"]
 
 LABEL org.opencontainers.image.title="omada-controller"\
- org.opencontainers.image.description="Container image for TP-Link Omada Software Controller"\
- org.opencontainers.image.base.name="docker.io/library/${OS_BASE}"\
- org.opencontainers.image.version="${OMADA_VER}"
+  org.opencontainers.image.description="Container image for TP-Link Omada Software Controller"\
+  org.opencontainers.image.base.name="docker.io/library/${OS_BASE}"\
+  org.opencontainers.image.version="${OMADA_VER}"
 
 WORKDIR /omada
 COPY --chmod=555 healthcheck.sh entrypoint.sh omada_sudoers ./
@@ -92,14 +92,14 @@ RUN apt-get -yq update && \
   echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | tee /etc/apt/sources.list.d/mongodb-org-8.0.list && \
   apt-get -q update && \
   apt-get --no-install-recommends -yq install \
-   mongodb-org=${MONGO_VER} \
-   mongodb-org-database=${MONGO_VER} \
-   mongodb-org-server=${MONGO_VER} \
-   mongodb-mongosh \
-   mongodb-org-shell=${MONGO_VER} \
-   mongodb-org-mongos=${MONGO_VER} \
-   mongodb-org-tools=${MONGO_VER} \
-   mongodb-org-database-tools-extra=${MONGO_VER} && \
+    mongodb-org=${MONGO_VER} \
+    mongodb-org-database=${MONGO_VER} \
+    mongodb-org-server=${MONGO_VER} \
+    mongodb-mongosh \
+    mongodb-org-shell=${MONGO_VER} \
+    mongodb-org-mongos=${MONGO_VER} \
+    mongodb-org-tools=${MONGO_VER} \
+    mongodb-org-database-tools-extra=${MONGO_VER} && \
   apt-get -yq clean && apt-get -yq autoremove && rm -rf /var/lib/apt/lists/*
 
 # Install and configure Omada-Controller software

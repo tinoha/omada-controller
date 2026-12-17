@@ -16,7 +16,7 @@
 
 set -eu
 
-# shellcheck source=common.sh
+# shellcheck source=test/common.sh
 . "$(dirname "$0")/common.sh"
 
 TAG="${1:?usage: test-lifecycle.sh <tag>}"

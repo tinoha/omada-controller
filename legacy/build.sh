@@ -62,7 +62,7 @@ fi
 
 # Check Dockerfile for VER exists
 if [[ ! (-f "./omada_v${VER}.Dockerfile") ]]; then
-  echo "File ./omada_v${VER}.Dockerfile was not found" 
+  echo "File ./omada_v${VER}.Dockerfile was not found"
   echo "Use ./build.sh --help to see available versions."
   exit 1
 fi

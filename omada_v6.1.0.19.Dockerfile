@@ -86,7 +86,7 @@ RUN apt-get -yq update && \
   apt-get -yq clean && apt-get -yq autoremove && rm -rf /var/lib/apt/lists/*
 
 # Install and configure Omada-Controller software
-ENV JAVA_HOME=${JAVA_HOME} 
+ENV JAVA_HOME=${JAVA_HOME}
 RUN groupadd -g ${OMADA_GID} ${OMADA_USER} && \
   useradd -u ${OMADA_UID} -g ${OMADA_GID} -d /opt/tplink/EAPController/data -s /usr/sbin/nologin -M ${OMADA_USER} && \
   chmod 0440 omada_sudoers && mv omada_sudoers /etc/sudoers.d && \

@@ -220,6 +220,8 @@ For example, `./build.sh --set-ver 6.2.10.17`.
 
 [See BUILD.md for details](BUILD.md)
 
+To check shell scripts, Dockerfiles, markdown, and the Kubernetes manifests, run `./lint.sh` — all checks run in containers via podman, no local linter installation is needed.
+
 ## Support
 
 This project is maintained in my spare time and primarily used in my own home network. I aim to keep it updated as new Omada releases become available, but updates may not always be immediate.

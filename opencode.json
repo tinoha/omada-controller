@@ -6,7 +6,9 @@
       "./build.sh *": "allow",
       "build.sh *": "allow",
       "./test/run.sh *": "allow",
-      "test/run.sh *": "allow"
+      "test/run.sh *": "allow",
+      "./lint.sh *": "allow",
+      "lint.sh *": "allow"
     }
   }
 }
