@@ -218,7 +218,7 @@ To build an image:
 
 For example, `./build.sh --set-ver 6.2.10.17`.
 
-[See BUILD.md for details](BUILD.md)
+[See BUILD.md for details](BUILD.md). The process for packaging new controller releases is documented in [ADD-VERSION.md](ADD-VERSION.md).
 
 To check shell scripts, Dockerfiles, markdown, and the Kubernetes manifests, run `./lint.sh` — all checks run in containers via podman, no local linter installation is needed.
 
