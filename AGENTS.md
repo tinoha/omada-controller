@@ -21,7 +21,7 @@ Guidance for AI agents working in this repo. This repo packages TP-Link's Omada 
 
 ## Adding a new Omada version
 
-When the task is adding a new Omada release, read `ADD-VERSION.md` first and follow it step by step — it is mandatory, not optional. Do not create `versions/<ver>.env` without it. v5.x is legacy: no new versions, untested.
+When the task is adding a new Omada release, read `ADD-VERSION.md` first and follow it step by step — it is mandatory, not optional. Do not create `versions/<ver>.env` without it. v5.x is legacy: no new versions, untested. Its user gates (steps 3, 6, 8) apply even if the overall task is already approved; never scrape TP-Link for download URLs or release notes — the user provides them.
 
 ## Lint
 
