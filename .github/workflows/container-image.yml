@@ -35,8 +35,10 @@ jobs:
         name: Checkout repository
 
       # Runs every check in containers; fails fast before the expensive build.
+      # Podman is preinstalled on ubuntu-latest runners (4.9.3 on 24.04, 5.7.0
+      # on 26.04); lint.sh exits with a clear error if it's ever missing.
       - name: Lint and check files
-        run: command -v podman >/dev/null 2>&1 || sudo apt-get install -yqq podman; ./lint.sh
+        run: ./lint.sh
 
   build-and-push-image:
     needs: lint
