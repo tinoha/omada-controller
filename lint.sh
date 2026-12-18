@@ -40,14 +40,12 @@ HADOLINT_ACCEPTED="DL3006|DL3008|DL3015|DL3003"
 
 SHELL_SCRIPTS=(build.sh entrypoint.sh healthcheck.sh lint.sh test/*.sh)
 
-FIX_MODE=0
 ALL_MODE=0
 usage() {
   cat <<'EOF'
-Usage: ./lint.sh [--fix] [--all] [--help]
+Usage: ./lint.sh [--all] [--help]
 
   (default)  run all checks, report results
-  --fix      additionally apply fixes: shfmt formatting, markdownlint fixes
   --all      extend hadolint to the standalone omada_v6*.Dockerfile files
     (legacy omada_v5* files are always excluded)
   --help     show this help
@@ -59,7 +57,6 @@ EOF
 
 while [[ "$#" -gt 0 ]]; do
   case $1 in
-  --fix) FIX_MODE=1 ;;
   --all) ALL_MODE=1 ;;
   --help)
     usage
@@ -67,7 +64,7 @@ while [[ "$#" -gt 0 ]]; do
     ;;
   *)
     echo "Unknown option: $1" >&2
-    echo "Usage: $0 [--fix] [--all] [--help]" >&2
+    echo "Usage: $0 [--all] [--help]" >&2
     exit 1
     ;;
   esac
@@ -87,7 +84,9 @@ note() {
 }
 
 crun() {
-  podman run --rm -v "$PWD:/mnt:Z" --workdir /mnt "$@"
+  # Read-only mount: every check only reads the checkout, so a compromised
+  # check container cannot modify repository files — locally or in CI.
+  podman run --rm -v "$PWD:/mnt:Z,ro" --workdir /mnt "$@"
 }
 
 echo "==> shellcheck (bash syntax and logic)"
@@ -99,21 +98,11 @@ else
 fi
 
 echo "==> shfmt (shell formatting)"
-if [[ $FIX_MODE -eq 1 ]]; then
-  # shellcheck disable=SC2016 # the single-quoted script runs in the container
-  if crun -e HUID="$(id -u)" -e HGID="$(id -g)" ubuntu:24.04 bash -c \
-    'apt-get update -qq && apt-get install -yqq shfmt >/dev/null && shfmt -i 2 -w "$@" && chown "$HUID":"$HGID" "$@"' _ "${SHELL_SCRIPTS[@]}"; then
-    note "PASSED (files rewritten)" shfmt
-  else
-    note FAILED shfmt
-  fi
+if crun ubuntu:24.04 bash -c \
+  'apt-get update -qq && apt-get install -yqq shfmt >/dev/null && shfmt -d -i 2 "$@"' _ "${SHELL_SCRIPTS[@]}"; then
+  note PASSED shfmt
 else
-  if crun ubuntu:24.04 bash -c \
-    'apt-get update -qq && apt-get install -yqq shfmt >/dev/null && shfmt -d -i 2 "$@"' _ "${SHELL_SCRIPTS[@]}"; then
-    note PASSED shfmt
-  else
-    note FAILED shfmt
-  fi
+  note FAILED shfmt
 fi
 
 echo "==> hadolint (Dockerfiles)"
@@ -139,11 +128,7 @@ else
 fi
 
 echo "==> markdownlint-cli2 (markdown)"
-MD_ARGS=("**/*.md")
-if [[ $FIX_MODE -eq 1 ]]; then
-  MD_ARGS+=("--fix")
-fi
-if crun --user "$(id -u):$(id -g)" "${MARKDOWNLINT_IMAGE}" "${MD_ARGS[@]}"; then
+if crun --user "$(id -u):$(id -g)" "${MARKDOWNLINT_IMAGE}" "**/*.md"; then
   note PASSED markdownlint
 else
   note FAILED markdownlint
