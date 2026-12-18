@@ -121,11 +121,16 @@ HADOLINT_FILES=(Dockerfile)
 if [[ $ALL_MODE -eq 1 ]]; then
   HADOLINT_FILES+=(omada_v6*.Dockerfile)
 fi
-HADOLINT_OUTPUT="$(crun --entrypoint hadolint "${HADOLINT_IMAGE}" "${HADOLINT_FILES[@]}" 2>&1)"
+# No 2>&1: podman stderr (pull progress) must not pollute the captured
+# hadolint findings — it would otherwise be flagged as lint output on a
+# fresh runner. Stderr prints live instead.
+HADOLINT_OUTPUT="$(crun --entrypoint hadolint "${HADOLINT_IMAGE}" "${HADOLINT_FILES[@]}")"
 HADOLINT_EXIT=$?
 HADOLINT_REMAINING="$(printf '%s\n' "${HADOLINT_OUTPUT}" | grep -vE "${HADOLINT_ACCEPTED}" || true)"
 if [[ $HADOLINT_EXIT -eq 0 ]]; then
   note PASSED hadolint
+elif [[ -z "${HADOLINT_OUTPUT//[[:space:]]/}" ]]; then
+  note "FAILED (no output from hadolint; exit code $HADOLINT_EXIT)" hadolint
 elif [[ -z "${HADOLINT_REMAINING//[[:space:]]/}" ]]; then
   note "PASSED (only accepted warnings)" hadolint
 else
