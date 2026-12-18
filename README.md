@@ -74,12 +74,7 @@ Published image versions and their runtime dependencies:
 | `6.1.0.19`     | 6.1.0.19         | 24.04  | OpenJDK 21 | 1.4.1 | 8.0.20   | Release 6.1.0.19      |
 | `6.0.0.25`     | 6.0.0.25         | 24.04  | OpenJDK 25 | 1.5.1 | 8.0.17   | Release 6.0.0.25      |
 | `6.0.0.24`     | 6.0.0.24         | 24.04  | OpenJDK 25 | 1.4.1 | 8.0.15   | Release 6.0.0.24      |
-| `5.15.24.18`   | 5.15.24.18       | 22.04  | OpenJDK 21 | 1.4.1 | 7.0.22   | Release 5.15.24.18    |
-| `5.15.24.17`   | 5.15.24.17       | 22.04  | OpenJDK 21 | 1.4.1 | 7.0.21   | Release 5.15.24.17    |
-| `5.15.20.18`   | 5.15.20.18       | 22.04  | OpenJDK 21 | 1.4.1 | 7.0.18   | Release 5.15.20.18    |
-| `5.15.20-1`    | 5.15.20.16       | 22.04  | OpenJDK 21 | 1.4.1 | 7.0.18   | Container revision    |
-| `5.15.20`      | 5.15.20.16       | 22.04  | OpenJDK 21 | 1.4.1 | 7.0.18   | Release 5.15.20.16    |
-| `5.14.26`      | 5.14.26.1        | 22.04  | OpenJDK 8  | 1.0.15 | 7.0.7   | Release 5.14.26.1     |
+| `5.15.24.18`   | 5.15.24.18       | 22.04  | OpenJDK 21 | 1.4.1 | 7.0.22   | Legacy 5.x release (no new 5.x versions) |
 
 - Older image versions may be removed over time to reduce registry storage. If you rely on a specific version, keep a local copy or [build your own image](#build).
 - See currently available tags on [Docker Hub](https://hub.docker.com/r/tihal/omada-controller/tags) or run
@@ -89,9 +84,13 @@ Published image versions and their runtime dependencies:
 
 As a general procedure for upgrading the image: back up your controller data, stop and remove the old container (named volumes are preserved), then start a new container with the new image tag using the same volumes.
 
-Always check the release notes for the version you are targeting — the bundled database and dependencies may change between series, and downgrades are typically not possible. This is especially relevant for major upgrades (for example v5.x → v6.x).
+Always check the release notes for the version you are targeting — the bundled database and dependencies may change between series, and downgrades are typically not possible.
 
 Refer to TP-Link's [Omada Software Controller release notes](https://www.tp-link.com/us/support/download/omada-software-controller/) and [knowledgebase](https://support.omadanetworks.com/us/document/?documentResourceTypeIdList=1116,1117,1118) for supported upgrade paths and version-specific prerequisites.
+
+>**Important:**
+>
+>- Starting with v6.4.0, the Omada Controller requires a minimum source version of v6.3.0 for direct upgrades. If you are running an earlier version, upgrade to v6.3.0 first.
 
 ## Tags
 
