@@ -34,6 +34,7 @@ podman run -d \
   -v omada-data:/opt/tplink/EAPController/data \
   -p 8088:8088 \
   -p 8043:8043 \
+  -p 8044:8044 \
   -p 8843:8843 \
   -p 19810:19810/udp \
   -p 27001:27001/udp \
@@ -43,7 +44,7 @@ podman run -d \
   docker.io/tihal/omada-controller:<version>
 ```
 
-See [Published Image Versions](#published-image-versions) table for the image versions (tags). Once started, the Omada Controller web interface is available at:
+See [Published Image Versions](#published-image-versions) table for the image versions (tags). Port 8044 is the default device firmware upgrade port (6.4.0.53 onwards). Once started, the Omada Controller web interface is available at:
 
 `http://localhost:8088`
 
@@ -63,6 +64,7 @@ Published image versions and their runtime dependencies:
 
 | Image Tag      | Omada Controller | Ubuntu | Java       | JSVC  | MongoDB  | Notes                 |
 | -------------- | ---------------- | ------ | ---------- | ----- | -------- | --------------------- |
+| `6.4.0.53`     | 6.4.0.53         | 24.04  | OpenJDK 21 | 1.4.1 | 8.0.40   | Release 6.4.0.53      |
 | `6.3.0.112`    | 6.3.0.112        | 24.04  | OpenJDK 21 | 1.4.1 | 8.0.38   | Release 6.3.0.112     |
 | `6.3.0.45`     | 6.3.0.45         | 24.04  | OpenJDK 21 | 1.4.1 | 8.0.30   | Release 6.3.0.45      |
 | `6.2.14.11`    | 6.2.14.11        | 24.04  | OpenJDK 21 | 1.4.1 | 8.0.26   | Release 6.2.14.11     |

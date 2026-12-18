@@ -126,7 +126,7 @@ RUN echo "==> Creating omada user and group" && \
   echo "==> Cleaning up" && \
   rm -fr "${OMADA_DIR}" && rm -f "${OMADA_FILE}"
 
-EXPOSE 8088 8043 8843 19810/udp 27001/udp 29810/udp 29811 29812 29813 29814 29815 29816 29817
+EXPOSE 8088 8043 8044 8843 19810/udp 27001/udp 29810/udp 29811 29812 29813 29814 29815 29816 29817
 
 VOLUME [ "/opt/tplink/EAPController/logs", "/opt/tplink/EAPController/data" ]
 

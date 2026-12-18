@@ -73,6 +73,7 @@ spec:
           ports:
             - containerPort: 8088
             - containerPort: 8043
+            - containerPort: 8044
             - containerPort: 8843
             - containerPort: 19810
               protocol: UDP
